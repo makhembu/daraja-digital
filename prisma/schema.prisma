@@ -1,0 +1,140 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model App {
+  id           String      @id @default(cuid())
+  name         String
+  slug         String      @unique
+  tagline      String
+  description  String
+  category     String
+  techStack    String      @default("[]")
+  status       String      @default("in-dev")
+  price        Float?
+  purchaseType String      @default("enquiry")
+  demoUrl      String?
+  sourceUrl    String?
+  images       String      @default("[]")
+  featured     Boolean     @default(false)
+  features     String      @default("[]")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  inquiries    InquiryApp[]
+}
+
+model Inquiry {
+  id          String       @id @default(cuid())
+  name        String
+  email       String
+  company     String?
+  message     String
+  type        String       @default("general")
+  status      String       @default("new")
+  priority    String       @default("normal")
+  notes       String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  apps        InquiryApp[]
+}
+
+model InquiryApp {
+  inquiryId   String
+  appId       String
+
+  inquiry     Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  app         App     @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@id([inquiryId, appId])
+}
+
+model Founder {
+  id          String   @id @default(cuid())
+  name        String
+  email       String   @unique
+  bio         String?
+  avatarUrl   String?
+  githubUrl   String?
+  linkedinUrl String?
+  twitterUrl  String?
+  siteTitle   String   @default("Daraja Digital")
+  siteTagline String   @default("Software Studio")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PageView {
+  id        String   @id @default(cuid())
+  path      String
+  appSlug   String?
+  createdAt DateTime @default(now())
+}
+
+model LicenseActivation {
+  id            String   @id @default(cuid())
+  licenseKey    String   @unique
+  licenseType   String
+  activatedAt   DateTime @default(now())
+  instanceId    String?
+  valid         Boolean  @default(true)
+  buyerEmail    String?
+  expiresAt     DateTime?
+}
+
+model SiteSettings {
+  id               String   @id @default(cuid())
+  heroHeading      String   @default("We build the bridge.")
+  heroSubtext      String   @default("Daraja Digital is a software studio building real systems for real businesses. CRM tools, media platforms, SaaS dashboards — engineered to last, priced for the people who need them.")
+  heroSocialProof  String   @default("Built with Next.js · Deployed on Vercel · Used by founders")
+  heroCtaPrimary   String   @default("View Our Products")
+  heroCtaSecondary String   @default("Get in Touch")
+
+  featuredHeading  String   @default("Featured Products")
+  featuredSubtext  String   @default("Real software for real problems.")
+
+  categoriesHeading String  @default("What We Build")
+  categoriesSubtext String  @default("Software across every category your business needs.")
+
+  studioHeading    String   @default("Who We Are")
+  studioParagraph1 String   @default("Daraja (dah-RAH-jah) means \"bridge\" in Swahili. That's exactly what we build — the connection between the software that exists and the software your business actually needs.")
+  studioParagraph2 String   @default("We're a one-person studio based in Nairobi, building products that feel like they come from a team of ten. Every product ships production-ready, tested, and built to last.")
+
+  ctaHeading       String   @default("Have a project in mind?")
+  ctaSubtext       String   @default("Tell us what you need to build. We respond within 24 hours.")
+  ctaButton        String   @default("Let's Build It")
+
+  aboutHeading     String   @default("About Daraja Digital")
+  aboutSubtext     String   @default("One studio. Multiple products. Built with care.")
+  aboutStoryHeading String  @default("Daraja (dah-RAH-jah) means \"bridge\" in Swahili.")
+  aboutStoryBody1  String   @default("That's what we do. We bridge the gap between the software that exists and the software your business actually needs. Between expensive enterprise tools and nothing at all. Between the idea in your head and a working system in your hands.")
+  aboutStoryBody2  String   @default("We're a one-person studio for now — but the products we ship are built like they come from a team of ten. Based in Nairobi, East Africa. Shipping globally.")
+  aboutPhilosophyHeading String @default("How We Work")
+  aboutPhilosophy  String   @default("[{\"title\":\"Real code, not templates.\",\"body\":\"Every product is built from scratch for its use case. No WordPress themes dressed up as SaaS platforms.\"},{\"title\":\"Production-ready.\",\"body\":\"Everything we ship includes auth, database, deployment configuration, and documentation. You get a system, not a demo.\"},{\"title\":\"Priced for the people who need it.\",\"body\":\"We build for the school administrator, the small business owner, the solo founder. Our prices reflect that.\"},{\"title\":\"Built to work in the real world.\",\"body\":\"Real internet speeds. Real devices. Real constraints. Our products work where your users are.\"}]")
+  aboutTechStack   String   @default("[\"Next.js\",\"React\",\"TypeScript\",\"Prisma\",\"PostgreSQL\",\"Tailwind CSS\",\"Node.js\",\"Supabase\",\"Stripe\",\"NextAuth\"]")
+  aboutCtaHeading  String   @default("Want to work together?")
+  aboutCtaBody     String   @default("Tell us what you need to build.")
+
+  contactHeading   String   @default("Tell us what you need to build.")
+  contactSubtext   String   @default("Enquire about a product, request a custom build, or ask about licensing. We respond within 24 hours.")
+  contactCard1Title String  @default("Response Time")
+  contactCard1Body  String  @default("We respond to every inquiry within 24 hours. For urgent requests, mention it in your message.")
+  contactCard2Title String  @default("What Happens Next")
+  contactCard2Body  String  @default("1. We read your message\n2. We reply with questions or a proposal\n3. We scope the work together\n4. We build it")
+  contactCard3Title String  @default("Based in Nairobi")
+  contactCard3Body  String  @default("Daraja Digital is based in Nairobi, East Africa. We work with clients across all time zones.")
+
+  footerBlurb      String   @default("Daraja Digital — Swahili for \"bridge.\" That's what we build — the connection between your business and the software it needs.")
+  footerLocation   String   @default("Based in Nairobi. Shipping globally.")
+  footerGithubUrl  String   @default("https://github.com/daraja-digital")
+  footerTwitterUrl String   @default("https://twitter.com/daraja_digital")
+  footerLinkedinUrl String  @default("https://linkedin.com/company/daraja-digital")
+
+  updatedAt        DateTime @updatedAt
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daraja Digital Boilerplate — Documentation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #111;
+      line-height: 1.7;
+      background: #fff;
+    }
+    .sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: 260px;
+      background: #09090b;
+      color: #a1a1aa;
+      padding: 32px 24px;
+      overflow-y: auto;
+    }
+    .sidebar h1 {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .sidebar .version {
+      font-size: 12px;
+      color: #52525b;
+      margin-bottom: 32px;
+    }
+    .sidebar nav a {
+      display: block;
+      color: #a1a1aa;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 0;
+      border-left: 2px solid transparent;
+      padding-left: 12px;
+      margin-left: -12px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .sidebar nav a:hover {
+      color: #fff;
+      border-color: #7c3aed;
+    }
+    .sidebar nav .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #52525b;
+      margin: 20px 0 8px;
+    }
+    .main {
+      margin-left: 260px;
+      padding: 48px 64px;
+      max-width: 860px;
+    }
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 48px 0 16px;
+      padding-top: 48px;
+      border-top: 1px solid #e4e4e7;
+      color: #09090b;
+    }
+    h2:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+    h3 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+    p { color: #3f3f46; margin-bottom: 12px; }
+    pre {
+      background: #09090b;
+      color: #d4d4d8;
+      padding: 16px 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 12px 0 20px;
+    }
+    code {
+      background: #f4f4f5;
+      color: #7c3aed;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    pre code { background: none; color: #d4d4d8; padding: 0; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-violet { background: #ede9fe; color: #5b21b6; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    th {
+      background: #f4f4f5;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 1px solid #e4e4e7;
+    }
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #f4f4f5;
+      color: #3f3f46;
+    }
+    .callout {
+      background: #ede9fe;
+      border-left: 3px solid #7c3aed;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #3b0764;
+    }
+    .steps { counter-reset: step; }
+    .step {
+      counter-increment: step;
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #7c3aed;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-content h3 { margin-top: 0; }
+    a { color: #7c3aed; }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <h1>Daraja Digital</h1>
+  <div class="version">Boilerplate v1.0.0</div>
+  <nav>
+    <div class="section-title">Setup</div>
+    <a href="#getting-started">Getting Started</a>
+    <a href="#configuration">Configuration</a>
+    <a href="#database">Database</a>
+    <a href="#deployment">Deployment</a>
+
+    <div class="section-title">Reference</div>
+    <a href="#features">Features</a>
+    <a href="#file-structure">File Structure</a>
+    <a href="#customisation">Customisation</a>
+
+    <div class="section-title">Legal</div>
+    <a href="#license">License</a>
+    <a href="#support">Support & Credits</a>
+  </nav>
+</aside>
+
+<main class="main">
+
+  <div style="margin-bottom: 32px;">
+    <span class="badge badge-violet">Version 1.0.0</span>
+    &nbsp;
+    <span class="badge badge-green">Next.js 14</span>
+  </div>
+
+  <h2 id="getting-started">Getting Started</h2>
+  <p>
+    Daraja Digital Boilerplate is a production-ready SaaS studio platform built
+    with Next.js 14, TypeScript, Tailwind CSS, and shadcn/ui. Get up and running
+    in under 5 minutes.
+  </p>
+
+  <h3>Requirements</h3>
+  <table>
+    <tr><th>Tool</th><th>Required Version</th></tr>
+    <tr><td>Node.js</td><td>18.0.0 or higher</td></tr>
+    <tr><td>npm</td><td>9.0.0 or higher</td></tr>
+    <tr><td>Git</td><td>Any recent version</td></tr>
+  </table>
+
+  <h3>One-Command Setup</h3>
+  <div class="callout">
+    The fastest way to get started. Run this from the project root.
+  </div>
+  <pre><code>bash scripts/setup.sh</code></pre>
+  <p>This will install dependencies, set up the database, seed sample data, and start the dev server.</p>
+
+  <h3>Manual Setup</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Install dependencies</h3>
+        <pre><code>npm install</code></pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Configure environment</h3>
+        <pre><code>cp .env.example .env.local</code></pre>
+        <p>Edit <code>.env.local</code> with your values. See Configuration section below.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Set up the database</h3>
+        <pre><code>npx prisma generate
+npx prisma db push
+npx prisma db seed</code></pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Start the dev server</h3>
+        <pre><code>npm run dev</code></pre>
+        <p>Open <a href="http://localhost:3000">http://localhost:3000</a></p>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="configuration">Configuration</h2>
+  <p>All configuration is done via <code>.env.local</code>. Copy from <code>.env.example</code> and fill in your values.</p>
+  <table>
+    <tr><th>Variable</th><th>Required</th><th>Description</th></tr>
+    <tr><td><code>DATABASE_URL</code></td><td>Yes</td><td>SQLite file path (local) or Supabase URL (production)</td></tr>
+    <tr><td><code>NEXTAUTH_URL</code></td><td>Yes</td><td>Your full site URL (http://localhost:3000 locally)</td></tr>
+    <tr><td><code>NEXTAUTH_SECRET</code></td><td>Yes</td><td>Random secret. Generate: <code>openssl rand -base64 32</code></td></tr>
+    <tr><td><code>FOUNDER_EMAIL</code></td><td>Yes</td><td>Dashboard login email</td></tr>
+    <tr><td><code>FOUNDER_PASSWORD</code></td><td>Yes</td><td>Dashboard login password</td></tr>
+    <tr><td><code>RESEND_API_KEY</code></td><td>Optional</td><td>For inquiry email notifications (resend.com)</td></tr>
+    <tr><td><code>NEXT_PUBLIC_SITE_URL</code></td><td>Yes</td><td>Your production domain</td></tr>
+    <tr><td><code>LICENSE_KEY</code></td><td>Optional</td><td>Your Daraja Digital license key</td></tr>
+  </table>
+
+  <h2 id="database">Database</h2>
+  <h3>Local Development (SQLite)</h3>
+  <p>No setup required. The database file is created automatically at <code>prisma/dev.db</code>.</p>
+  <pre><code>npx prisma studio   # Visual database browser</code></pre>
+
+  <h3>Production (Supabase)</h3>
+  <p>When deploying, switch to Supabase PostgreSQL by updating two lines in <code>prisma/schema.prisma</code>:</p>
+  <pre><code>datasource db {
+  provider  = "postgresql"  // changed from "sqlite"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}</code></pre>
+  <p>Then run: <code>npx prisma migrate deploy</code></p>
+
+  <h2 id="deployment">Deployment</h2>
+  <h3>Deploy to Vercel (Recommended)</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Push to GitHub</h3>
+        <pre><code>git init && git add . && git commit -m "initial"
+git remote add origin YOUR_REPO_URL && git push</code></pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Import to Vercel</h3>
+        <p>Go to <a href="https://vercel.com/new">vercel.com/new</a>, import your repository.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Set Environment Variables</h3>
+        <p>Add all variables from your <code>.env.local</code> in the Vercel dashboard.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Set Build Command</h3>
+        <pre><code>prisma generate && next build</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="features">Features</h2>
+  <table>
+    <tr><th>Feature</th><th>Description</th></tr>
+    <tr><td>Product Marketplace</td><td>Dynamic app listings with filters, search, and detail pages</td></tr>
+    <tr><td>Admin Dashboard</td><td>Sidebar layout with stats, CRUD for apps, lead management</td></tr>
+    <tr><td>Inquiry System</td><td>Lead capture form → stored leads → dashboard management</td></tr>
+    <tr><td>Authentication</td><td>NextAuth.js credentials, JWT sessions, protected routes</td></tr>
+    <tr><td>Database</td><td>Prisma ORM — SQLite local, PostgreSQL production</td></tr>
+    <tr><td>Dark Mode</td><td>System-aware via next-themes, all components supported</td></tr>
+    <tr><td>SEO</td><td>Sitemap, robots.txt, OG tags, JSON-LD structured data per page</td></tr>
+    <tr><td>License System</td><td>Lemon Squeezy license key activation via dashboard</td></tr>
+  </table>
+
+  <h2 id="file-structure">File Structure</h2>
+  <pre><code>app/
+  (marketing)/      ← Public site (homepage, products, contact)
+  (dashboard)/      ← Protected admin area
+  api/              ← API routes
+components/
+  ui/               ← shadcn components (do not edit)
+  shared/           ← Shared components (navbar, footer, cards)
+  layout/           ← Dashboard layout components
+features/
+  apps/             ← App CRUD logic, queries, types
+  inquiries/        ← Lead management logic
+  auth/             ← NextAuth configuration
+lib/
+  db.ts             ← Prisma client singleton
+  constants.ts      ← Site config, nav items
+  utils.ts          ← Helper functions
+prisma/
+  schema.prisma     ← Database schema
+  seed.ts           ← Sample data</code></pre>
+
+  <h2 id="customisation">Customisation</h2>
+  <h3>Rebranding</h3>
+  <p>To rename from "Daraja Digital" to your own brand:</p>
+  <ol style="padding-left: 20px; color: #3f3f46; margin-bottom: 16px;">
+    <li>Update <code>lib/constants.ts</code> — change SITE_NAME, SITE_URL, SITE_TAGLINE</li>
+    <li>Update <code>.env.local</code> — change NEXT_PUBLIC_SITE_NAME and NEXT_PUBLIC_SITE_URL</li>
+    <li>Update <code>app/layout.tsx</code> — metadata title and description</li>
+    <li>Update <code>components/shared/logo.tsx</code> — your logo/wordmark</li>
+    <li>Update <code>prisma/seed.ts</code> — replace sample apps with your own products</li>
+  </ol>
+
+  <h3>Changing the Accent Color</h3>
+  <p>Open <code>app/globals.css</code> and update the <code>--primary</code> CSS variable.</p>
+
+  <h2 id="license">License</h2>
+  <p>This item is sold under the Daraja Digital License Agreement. See <code>LICENSE.md</code> in the package for full terms.</p>
+  <table>
+    <tr><th>License</th><th>Projects</th><th>SaaS Use</th><th>Resell Source</th></tr>
+    <tr><td>Regular</td><td>1</td><td>No</td><td>No</td></tr>
+    <tr><td>Extended</td><td>Unlimited</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Agency</td><td>Unlimited</td><td>Yes</td><td>No</td></tr>
+  </table>
+
+  <h2 id="support">Support & Credits</h2>
+  <h3>Getting Support</h3>
+  <p>Support is available for 6 months from purchase date via email:</p>
+  <p><strong>founder@darajadigital.com</strong></p>
+  <p>Response time: within 48 hours on business days.</p>
+
+  <h3>Built With</h3>
+  <table>
+    <tr><th>Library</th><th>License</th></tr>
+    <tr><td>Next.js</td><td>MIT</td></tr>
+    <tr><td>Tailwind CSS</td><td>MIT</td></tr>
+    <tr><td>shadcn/ui</td><td>MIT</td></tr>
+    <tr><td>Prisma</td><td>Apache 2.0</td></tr>
+    <tr><td>NextAuth.js</td><td>ISC</td></tr>
+    <tr><td>Lucide React</td><td>ISC</td></tr>
+    <tr><td>Zod</td><td>MIT</td></tr>
+  </table>
+  <p>Made with ☕ in Nairobi by <a href="https://darajadigital.com">Daraja Digital</a>.</p>
+
+</main>
+</body>
+</html>
